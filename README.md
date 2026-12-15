@@ -1,2 +1,7 @@
-# Product-Manager
-This program is a simple Java application which allows the user to store data and work with their monthly purchases.
+This program is a piece of software which allows a user to work with their regular purchases.
+Upon executing the main menu, the user should be able to choose whether they want to work with products, budgets, calculations or exit the menu.
+
+
+Guidance for use:
+To make use of this application correctly, please refer to the instructions below.
+
