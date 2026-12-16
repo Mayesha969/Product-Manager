@@ -265,7 +265,7 @@ public class BudgetManager {
 
         int lastIndex = monthlyBudget.size() - 1;
         double lastMonthlyBudget = monthlyBudget.get(lastIndex).getMonthlyBudget();
-        double totalCost = weeklyBudget.get(lastIndex).getWeeklyBudget();
+        double totalCost = productManager.checkTotalSpendingAmount();
 
         if (lastMonthlyBudget < totalCost){
                 System.out.println("You are exceeding the monthly budget");
