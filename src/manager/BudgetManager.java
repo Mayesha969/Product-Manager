@@ -136,7 +136,7 @@ public class BudgetManager {
             return;
         }
         for (int i = 0; i < weeklyBudget.size(); i++){ 
-            System.out.println(weeklyBudget.get(i));
+            System.out.println(weeklyBudget.get(i).getWeeklyBudget());
         }
     }
 
@@ -150,7 +150,7 @@ public class BudgetManager {
             return;
         }
         for (int i = 0; i < monthlyBudget.size(); i++){ 
-            System.out.println(monthlyBudget.get(i));
+            System.out.println(monthlyBudget.get(i).getMonthlyBudget());
         }
     }
 
@@ -199,7 +199,7 @@ public class BudgetManager {
 
              weeklyBudget.add(new WeeklyBudget(amount));
              saveWeeklyBudgetToFile();
-             System.out.println("New monthly budget has been added £" + amount);
+             System.out.println("New weekly budget has been added £" + amount);
              break;
           }
 
