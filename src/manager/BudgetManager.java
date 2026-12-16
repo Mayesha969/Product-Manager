@@ -140,7 +140,7 @@ public class BudgetManager {
             return;
         }
         for (int i = 0; i < weeklyBudget.size(); i++){ 
-            System.out.println("Week " + i + 1 + ":" + weeklyBudget.get(i));
+            System.out.println(weeklyBudget.get(i));
         }
     }
 
@@ -153,8 +153,8 @@ public class BudgetManager {
             System.out.println("The list is empty, add items to continue.");
             return;
         }
-        for (int i = 0; i < weeklyBudget.size(); i++){ 
-            System.out.println("Month 1" + i + 1 + monthlyBudget.get(i));
+        for (int i = 0; i < monthlyBudget.size(); i++){ 
+            System.out.println(monthlyBudget.get(i));
         }
     }
 
@@ -217,29 +217,35 @@ public class BudgetManager {
             return "No weekly budgets available.";
         }
         int lastIndex = weeklyBudget.size() - 1;
-        return "The latest weekly budget is: " + weeklyBudget[lastIndex];
+        return "The latest weekly budget is: " + weeklyBudget.get(lastIndex).getWeeklyBudget();
     }
 
 
-    public MonthlyBudget getLatestMonthlyBudget(){
+    public String getLatestMonthlyBudget(){
+
+         if (monthlyBudget.isEmpty()){
+            return "No weekly budgets available.";
+        }
         int lastIndex = monthlyBudget.size() - 1;
-        return monthlyBudget.get(lastIndex);
+        return "The latest weekly budget is: " + monthlyBudget.get(lastIndex).getMonthlyBudget();
+        
     }
 
 
 
-    public void checkIfWithinWeeklyBudget(){
+    public void checkIfWithinWeeklyBudget(ProductManager productManager){
 
-        // get the latest weekly budget - last item in the array
-        // calculate the total cost of all products from the product manager
-        int lastIndex = weeklyBudget.size() - 1;
-        WeeklyBudget lastWeeklyBudget = weeklyBudget.get(lastIndex);
-        // do the check to see if the current cost exceeds the budget or not 
-
-        if (lastWeeklyBudget.getWeeklyBudget() < totalCost){
-            System.out.println("You are exceeding the weekly budget");
+       if (weeklyBudget.isEmpty()){
+            System.out.println("No weekly budgets available.");
         }
 
+        int lastIndex = weeklyBudget.size() - 1;
+        double lastWeeklyBudget = weeklyBudget.get(lastIndex).getWeeklyBudget();
+        // do the check to see if the current cost exceeds the budget or not 
+
+        if (lastWeeklyBudget < totalCost){
+            System.out.println("You are exceeding the weekly budget");
+        }
         else{
             System.out.println("You are within the weekly budget");
         }
@@ -247,14 +253,16 @@ public class BudgetManager {
 
 
 
-    public void checkIfWithinMonthlyBudget(){
+    public void checkIfWithinMonthlyBudget(ProductManager productManager){
 
-
+        if (monthlyBudget.isEmpty()){
+            System.out.println("No monthly budgets available.");
+        }
 
         int lastIndex = monthlyBudget.size() - 1;
-        MonthlyBudget lastMonthlyBudget = monthlyBudget.get(lastIndex);
+        double lastMonthlyBudget = monthlyBudget.get(lastIndex).getMonthlyBudget();
 
-        if (lastMonthlyBudget.getMonthlyBudget() < totalCost){
+        if (lastMonthlyBudget < totalCost){
                 System.out.println("You are exceeding the monthly budget");
         }
         else{
