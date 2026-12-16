@@ -160,7 +160,7 @@ public class BudgetManager {
 
 
 
-    public String addNewMonthlyBudget(Scanner optionScanner){
+    public void addNewMonthlyBudget(Scanner optionScanner){
         System.out.println("Enter the amount you want to set");
 
         while (true){
@@ -168,25 +168,27 @@ public class BudgetManager {
              double amount = optionScanner.nextDouble(); // try catch may occur here
              optionScanner.nextLine();
 
+             if (amount <= 0){
+                System.out.println("Please enter an amount greater than 0.");
+                continue;
+             }
+
              monthlyBudget.add(new MonthlyBudget(amount));
              saveMonthlyBudgetToFile();
-             System.out.println("New monthly budget has been added £" + );
+             System.out.println("New monthly budget has been added £" + amount);
              break;
           }
 
           catch (InputMismatchException e){
-            System.out.println("Invalid input. Please try again.");
+            System.out.println("Invalid input type. Please enter a number and try again.");
             optionScanner.nextLine();
           }
-             
-
         }
-        return "Your new monthly budget has been set.";
     }
 
 
 
-     public String addNewWeeklyBudget(Scanner optionScanner){
+     public void addNewWeeklyBudget(Scanner optionScanner){
         System.out.println("Enter the amount you want to set: ");
 
         while (true){
@@ -194,19 +196,22 @@ public class BudgetManager {
              double amount = optionScanner.nextDouble(); // try catch may occur here
              optionScanner.nextLine();
 
+             if (amount <= 0){
+                System.out.println("Please enter a number greater than 0.");
+                continue;
+             }
+
              weeklyBudget.add(new WeeklyBudget(amount));
              saveWeeklyBudgetToFile();
+             System.out.println("New monthly budget has been added £" + amount);
              break;
           }
 
-          catch (InputMismatchException e){
-            System.out.println("Invalid input. Please try again.");
+           catch (InputMismatchException e){
+            System.out.println("Invalid input type. Please enter a number and try again.");
             optionScanner.nextLine();
           }
-             
-
         }
-        return "Your new monthly budget has been set.";
     }
 
 
@@ -237,6 +242,7 @@ public class BudgetManager {
 
        if (weeklyBudget.isEmpty()){
             System.out.println("No weekly budgets available.");
+            return;
         }
 
         int lastIndex = weeklyBudget.size() - 1;
@@ -257,6 +263,7 @@ public class BudgetManager {
 
         if (monthlyBudget.isEmpty()){
             System.out.println("No monthly budgets available.");
+            return;
         }
 
         int lastIndex = monthlyBudget.size() - 1;
