@@ -19,10 +19,6 @@ public class BudgetManager {
     ArrayList<MonthlyBudget> monthlyBudget = new ArrayList<MonthlyBudget>();
 
 
-    ProductManager productManager = new ProductManager();
-    double totalCost = productManager.checkTotalSpendingAmount();
-
-
     // create the file for monthly budgets and for weekly budgets
     public void createBudgetFiles() { 
         try{
@@ -229,10 +225,10 @@ public class BudgetManager {
     public String getLatestMonthlyBudget(){
 
          if (monthlyBudget.isEmpty()){
-            return "No weekly budgets available.";
+            return "No monthly budgets available.";
         }
         int lastIndex = monthlyBudget.size() - 1;
-        return "The latest weekly budget is: " + monthlyBudget.get(lastIndex).getMonthlyBudget();
+        return "The latest monthly budget is: " + monthlyBudget.get(lastIndex).getMonthlyBudget();
         
     }
 
@@ -247,6 +243,7 @@ public class BudgetManager {
 
         int lastIndex = weeklyBudget.size() - 1;
         double lastWeeklyBudget = weeklyBudget.get(lastIndex).getWeeklyBudget();
+        double totalCost = productManager.checkTotalSpendingAmount();
         // do the check to see if the current cost exceeds the budget or not 
 
         if (lastWeeklyBudget < totalCost){
@@ -268,6 +265,7 @@ public class BudgetManager {
 
         int lastIndex = monthlyBudget.size() - 1;
         double lastMonthlyBudget = monthlyBudget.get(lastIndex).getMonthlyBudget();
+        double totalCost = weeklyBudget.get(lastIndex).getWeeklyBudget();
 
         if (lastMonthlyBudget < totalCost){
                 System.out.println("You are exceeding the monthly budget");
