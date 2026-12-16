@@ -11,8 +11,13 @@ public class CalculationMenuController{
 
     do{ 
         System.out.println("What kind of calculation would you like to do?\n1. Check how much I am spending on a certain product (C).\n2. Check how much I am spending altogether (A).\n3. Check if I am within monthly budget (M).\n4. Check if I am within weekly budget. (W)\n5. Exit to main menu. (E)");
-        userCalculationOption = optionScanner.nextLine().toUpperCase().charAt(0);
-        Scanner idScanner = new Scanner(System.in);
+        userCalculationOption = optionScanner.nextLine().toUpperCase();
+
+        if (userCalculationOption.isEmpty()){
+            System.out.println("Please enter an option to continue.");
+        }
+
+        
 
         if (userCalculationOption == 'C'){ //user wants to check a certain product's spending amount
 
@@ -20,8 +25,8 @@ public class CalculationMenuController{
 
         while (true){
              try{
-                int productID = idScanner.nextInt();
-                idScanner.nextLine();
+                int productID = optionScanner.nextInt();
+                optionScanner.nextLine();
                 
                 if (productID == 0){
                     productManager.listProducts();
