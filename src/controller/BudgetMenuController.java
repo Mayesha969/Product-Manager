@@ -21,9 +21,12 @@ public class BudgetMenuController {
                 continue;
             }
 
+
             userBudgetOption = budgetInput.charAt(0);
 
-            else if (userBudgetOption == 'M') {
+
+
+            if (userBudgetOption == 'M') {
 
             do{
                 System.out.println("What would you like to do with your monthly budget?\n1. View all set budgets so far (V).\n2. View the latest budget (L).\n3. Set new budget (S).\n4. Exit to budget selection (E)");
@@ -36,7 +39,8 @@ public class BudgetMenuController {
 
                 monthlyBudgetChoice = monthlyInput.charAt(0);
 
-                else if (monthlyBudgetChoice == 'V') 
+
+                if (monthlyBudgetChoice == 'V') 
                 {
                     budgetManager.listMonthlyBudgets();
                 }
@@ -51,13 +55,10 @@ public class BudgetMenuController {
                     budgetManager.addNewMonthlyBudget(optionScanner);
                 }
 
-                else {
-
-                    if (monthlyBudgetChoice != 'E') {
+                else if (monthlyBudgetChoice != 'E') {
                         System.out.println("This is not one of the correct options, please try again.");
-                    }
                 }
-         }while (monthlyBudgetChoice != 'E');
+                } while (monthlyBudgetChoice != 'E');
 
         }
 
@@ -68,14 +69,16 @@ public class BudgetMenuController {
 
                 System.out.println("What would you like to do with your weekly budget?\n1. View all set budgets so far (V).\n2. View the latest budget (L).\n3. Set new budget (S).\n4. Exit to budget selection (E)");
                 String weeklyInput = optionScanner.nextLine().toUpperCase();
+                
 
                 if (weeklyInput.isEmpty()) {
+                    System.out.println("Please enter a valid input");
                     continue;
                 }
 
                 weeklyBudgetChoice = weeklyInput.charAt(0);
 
-                else if (weeklyBudgetChoice == 'V') {
+                if (weeklyBudgetChoice == 'V') {
                     budgetManager.listWeeklyBudgets();
                 }
 
@@ -86,26 +89,19 @@ public class BudgetMenuController {
                 else if (weeklyBudgetChoice == 'S') {
                     budgetManager.addNewWeeklyBudget(optionScanner);
                 }
-                else{
-                    if (weeklyBudgetChoice != 'E') {
+                else if (weeklyBudgetChoice != 'E') {
                     System.out.println("This is not one of the correct options, please try again.");
                     }
-                }
 
             } while (weeklyBudgetChoice != 'E');
 
-        }
-        
-
-        else{
-
-                if (userBudgetOption != 'E') {
+        } else if (userBudgetOption != 'E') {
                 System.out.println("Incorrect option, please try again.");
             }
-        }
-     }while (userBudgetOption != 'E');
+        } while (userBudgetOption != 'E');
+
+    }}
 
     
-}
 
-}
+
